@@ -1,0 +1,39 @@
+<?xml version="1.0" encoding="utf-8"?>
+<vector xmlns:android="http://schemas.android.com/apk/res/android"
+    android:width="108dp"
+    android:height="108dp"
+    android:viewportWidth="108"
+    android:viewportHeight="108">
+    <!-- Morning Sun Glow -->
+    <path
+        android:fillColor="#FFD166"
+        android:pathData="M69,34 m-8,0 a8,8 0 1,0 16,0 a8,8 0 1,0 -16,0" />
+    <!-- SEU Auditorium Octagonal Cupola & Verdigris Dome -->
+    <path
+        android:fillColor="#E8F4FF"
+        android:pathData="M49,33 L59,33 L60,37 L48,37 Z" />
+    <path
+        android:fillColor="#9CE5CB"
+        android:pathData="M39,46 C41,39 47,36 54,36 C61,36 67,39 69,46 Z" />
+    <!-- Classical Triangular Pediment -->
+    <path
+        android:fillColor="#FFFFFF"
+        android:pathData="M33,52 L54,42 L75,52 Z" />
+    <!-- Four Ionic Columns -->
+    <path
+        android:fillColor="#FFFFFF"
+        android:pathData="M38,54 L42,54 L42,71 L38,71 Z" />
+    <path
+        android:fillColor="#FFFFFF"
+        android:pathData="M47,54 L51,54 L51,71 L47,71 Z" />
+    <path
+        android:fillColor="#FFFFFF"
+        android:pathData="M57,54 L61,54 L61,71 L57,71 Z" />
+    <path
+        android:fillColor="#FFFFFF"
+        android:pathData="M66,54 L70,54 L70,71 L66,71 Z" />
+    <!-- Classical Stone Steps Base -->
+    <path
+        android:fillColor="#FFFFFF"
+        android:pathData="M33,72 L75,72 L75,76 L33,76 Z" />
+</vector>
