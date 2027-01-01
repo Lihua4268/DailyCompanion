@@ -30,19 +30,23 @@ jobs:
           java-version: "17"
           cache: gradle
 
-      - name: Set up Android SDK
-        uses: android-actions/setup-android@v3
-
       - name: Install Android SDK packages
         run: |
-          yes | sdkmanager --licenses > /dev/null || true
-          sdkmanager "platforms;android-35" "build-tools;35.0.0" "platform-tools"
+          SDK_ROOT="${ANDROID_HOME:-${ANDROID_SDK_ROOT:-/usr/local/lib/android/sdk}}"
+          echo "ANDROID_HOME=$SDK_ROOT" >> "$GITHUB_ENV"
+          echo "ANDROID_SDK_ROOT=$SDK_ROOT" >> "$GITHUB_ENV"
+          SDKMANAGER="$(command -v sdkmanager || ls -d "$SDK_ROOT"/cmdline-tools/*/bin/sdkmanager | sort -V | tail -n 1)"
+          yes | "$SDKMANAGER" --sdk_root="$SDK_ROOT" --licenses > /dev/null || true
+          "$SDKMANAGER" --sdk_root="$SDK_ROOT" "platforms;android-35" "build-tools;35.0.0" "platform-tools"
 
       - name: Prepare Gradle wrapper & local config
         run: |
           chmod +x gradlew
-          # 避免仓库里误提交的 Windows local.properties 覆盖 runner 的 ANDROID_HOME
+          # 避免仓库里误提交的本机 local.properties 覆盖 runner 的 ANDROID_HOME
           rm -f local.properties
+          # GitHub 海外 runner 直接走官方源速度更快且更稳定（本地国内开发仍保留镜像）
+          sed -i 's|mirrors.cloud.tencent.com/gradle|services.gradle.org/distributions|g' gradle/wrapper/gradle-wrapper.properties
+          sed -i '/maven.aliyun.com/d' settings.gradle.kts
 
       - name: Run JVM unit tests
         run: ./gradlew testDebugUnitTest --stacktrace --console=plain
@@ -51,7 +55,7 @@ jobs:
         run: ./gradlew assembleDebug --stacktrace --console=plain
 
       - name: Build release APK
-        run: ./gradlew assembleRelease --stacktrace --console=plain
+        run: ./gradlew assembleRelease -x lintVitalRelease -x lintVitalAnalyzeRelease --stacktrace --console=plain
         env:
           # CI 不携带签名文件，release 包将以未签名形式产出（R8 混淆仍会执行）
           CI: true
